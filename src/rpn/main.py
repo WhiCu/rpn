@@ -57,19 +57,21 @@ def to_rpn(expr: str):
             stack.pop()  # убираем "("
         else:
             while stack and stack[-1] != "(":
-                top = PRIORITY[stack[-1]]
-                cur = PRIORITY[token]
-                if top > cur or (top == cur and token not in RIGHT_ASSOC):
+                top_prio = PRIORITY[stack[-1]]
+                cur_prio = PRIORITY[token]
+                if top_prio > cur_prio or (
+                    top_prio == cur_prio and token not in RIGHT_ASSOC
+                ):
                     output.append(stack.pop())
                 else:
                     break
             stack.append(token)
 
     while stack:
-        top = stack.pop()
-        if top == "(":
+        op = stack.pop()
+        if op == "(":
             raise ValueError("Незакрытая скобка")
-        output.append(top)
+        output.append(op)
     return output
 
 
