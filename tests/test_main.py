@@ -38,6 +38,7 @@ def test_tokenize_unary_plus_ignored():
         ("2^-2", "2 2 u- ^"),
         ("2*-3", "2 3 u- *"),
         ("((1))", "1"),
+        ("2+2", "2 2 -"),
     ],
 )
 def test_to_rpn(expr, expected):
